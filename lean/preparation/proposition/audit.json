@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一在每个候选区间内，空分解给出的素因子个数为零，差为一，故筛选排除一。",
+      "clause": "prime-factor-count",
+      "conclusion": "整数筛选式使用给定整数与其按重数计得的素因子总数之差，保留原文的算术量。",
+      "definitions": "论文首页的大写欧米伽计入每个素因子的全部重数，Lean 的自然数素因子计数同样按重数计。",
+      "dependencies": "Mathlib 的 ArithmeticFunction.cardFactors 提供自然数素因子计数，过滤式将其结果转为整数。",
+      "hypotheses": "候选区间从一开始。过滤变量显式标为自然数，符合素因子计数函数的参数类型。",
+      "nonvacuity": "十二在截点六十一的区间内，两个二和一个三计成三个素因子，展示重数在计数函数中的作用。",
+      "quantifiers": "每个正整数都适用同一个素因子计数定义，所有满足阈值的截点共用这个定义。",
+      "scope_and_credit": "孙智伟的论文首页定义素因子总数，第八页猜想一点二用同一定义筛选模十情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "截点六十一包含对应整数端点，非整数截点仅对区间向下取整，比较保留实数截点。",
+      "clause": "real-cutoff-and-counted-range",
+      "conclusion": "有限区间给出恰当的候选范围，之后按照原文模十条件筛选并取基数。",
+      "definitions": "截点至少六十一时，自然数向下取整给出不超过它的最大自然数，闭区间枚举所有候选。",
+      "dependencies": "Mathlib 的自然数向下取整和 Finset.Icc 表示闭区间，标准数值强制转换解释实数上界。",
+      "hypotheses": "模十的阈值为六十一并包含等号，候选为从一开始且不超过实数截点的整数。",
+      "nonvacuity": "六十一与六十一点五都满足阈值，给出整数和非整数两类截点，候选区间均从一到六十一。",
+      "quantifiers": "全称量词遍及实数，阈值蕴含式覆盖六十一以及其后的每个实数截点。",
+      "scope_and_credit": "孙智伟在第八页断言每个达到相应阈值的截点均满足不等式，并明确给定模十阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一的差为一，筛选排除它。十一的素因子计数为一，差为十，筛选保留它。",
+      "clause": "integer-divisibility",
+      "conclusion": "筛选器保留相减后可被十整除的候选，精确对应原文计数集合中的整除条件。",
+      "definitions": "原数和按重数求得的素因子数均转入整数后相减，十整除所得差等价于模十同余。",
+      "dependencies": "自然数到整数的强制转换和整数整除在 Mathlib 环境中使用，经典可判定性支持过滤。",
+      "hypotheses": "模数固定为十。自然数参数标注明确了被计数对象及其到整数的强制转换来源。",
+      "nonvacuity": "截点六十一时，一和十一都进入有限区间，并分别给出整除为假和为真的实例。",
+      "quantifiers": "过滤谓词对候选区间的每个正自然数检查一次整数整除条件。",
+      "scope_and_credit": "孙智伟猜想一点二给出一般模数的整除式和模十实例，标注自然数参数保留原数减计数的表达。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值取等时也必须验证该比较。基数等于原实数截点的十分之一时不满足结论。",
+      "clause": "strict-bound",
+      "conclusion": "Lean 的严格小于号左侧是原实数截点的十分之一，右侧是转成实数的基数。",
+      "definitions": "筛选后的有限集合先取自然数基数，再转为实数，以便与原实数截点除以十的值比较。",
+      "dependencies": "Finset.card 给出自然数基数。实数除法、严格顺序和自然数到实数的转换共同实现比较。",
+      "hypotheses": "比较覆盖至少六十一的实数截点，计数集合应用正整数范围和模十整除条件。",
+      "nonvacuity": "在截点六十一，实数比较的边界为六点一，所以该处至少需要七个合格整数。",
+      "quantifiers": "满足下界的每个实数截点都有一个有限计数，对每个计数都要求严格不等式。",
+      "scope_and_credit": "严格下界来自孙智伟猜想一点二的模十子问。冻结的肯定命题允许提交证明或否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9564767c59f54ef9aa0b514582031f107e92025ee4b2ea5a2e2e9632ce50f330",
+  "repository": "lean4human/L4H-20261212-031333-E3F1-ModuloTenPrimeFactorCountCongruenceExceedsOneTenth",
+  "reviewer_operation": "site-review-iPdqBgRKP1XdHaPAci9qCfWYQ8rnbtj01N-A4VwCVeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "孙智伟第十三版论文首页定义按重数计的素因子总数，第八页给出模十的选择条件、全体截点处的严格下界和六十一的阈值。四项审核分别覆盖正整数的素因子计数、实数全称量词与计数域、整数整除条件和严格比较。新版在过滤绑定处明示自然数类型，冻结的中英文题面对应孙智伟原本的模十子问。",
+  "source_digest": "3588f7a01b29f7e7f21a02823313709063e09d31168931b5f0c7dff99fc760ac",
+  "target_id": "proposition"
+}
