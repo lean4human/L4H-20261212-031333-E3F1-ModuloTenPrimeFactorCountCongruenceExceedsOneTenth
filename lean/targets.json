@@ -24,6 +24,30 @@
           "value": "这个猜想询问从六十一开始，在每个实数截点处，与其按重数计的素因子个数模十同余的正整数，是否都严格多于截点的十分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold and both endpoints of the candidate interval are inclusive. At a fractional cutoff only the counting interval uses the floor. One has an empty prime factorization and fails the divisibility test.",
+        "correspondence": {
+          "conclusion": "The cardinality of the qualifying set, interpreted as a real number, is strictly greater than one tenth of the original real cutoff.",
+          "correspondence": "Under the threshold hypothesis the natural floor yields the positive integers through the cutoff. Integer divisibility imposes the stated congruence before taking cardinality.",
+          "definitions": "Uppercase Omega in the paper counts prime factors with multiplicity. The Lean prime factor count uses that convention and counts the empty factorization of one as zero.",
+          "hypotheses": "The real cutoff is at least sixty-one, the counted integers are positive and at most the cutoff, and the selection test uses modulus ten.",
+          "reviewer": "site-review-iPdqBgRKP1XdHaPAci9qCfWYQ8rnbtj01N-A4VwCVeo",
+          "scope": "The threshold table in Conjecture One dot Two specifies modulus ten individually. The Lean proposition states Sun’s affirmative inequality and permits a proof or a disproof.",
+          "source_statement": "Page eight lists a threshold for each modulus. For modulus ten, Sun conjectures a strict excess over one tenth of every real cutoff at or above sixty-one."
+        },
+        "dependencies": "Mathlib supplies the natural floor, finite interval, prime factor count, integer divisibility and numerical coercions. Classical decidability supports the finite filter.",
+        "domains": "Cutoffs and the final ratio are real. Candidates and the finite cardinality are natural numbers. Divisibility of the difference is checked in the integers.",
+        "evidence": {
+          "audit_sha256": "9ef74e197669c22a5381addc1df8f61b08974f12b2673bb63a1b1a1f2f7607ce",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9564767c59f54ef9aa0b514582031f107e92025ee4b2ea5a2e2e9632ce50f330"
+        },
+        "nonvacuity": "Sixty-one is an allowed cutoff. Eleven belongs to its counting interval and qualifies because its prime factor count is one, giving an integer difference of ten.",
+        "preparer": "site-publication-b9c17f61cc3bbf8d5442b8db2f1b64b37aea4359",
+        "reviewer": "site-review-iPdqBgRKP1XdHaPAci9qCfWYQ8rnbtj01N-A4VwCVeo",
+        "source_sha256": "3588f7a01b29f7e7f21a02823313709063e09d31168931b5f0c7dff99fc760ac",
+        "target_digest": "8fca69be428ba6ef2197d197bd496ff9c3e781f3aa3af25d223c8644b4586672"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "b9c17f61cc3bbf8d5442b8db2f1b64b37aea4359",
         "sha256": "3588f7a01b29f7e7f21a02823313709063e09d31168931b5f0c7dff99fc760ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8fca69be428ba6ef2197d197bd496ff9c3e781f3aa3af25d223c8644b4586672"
     }
   }
