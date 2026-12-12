@@ -31,11 +31,11 @@
         "locator": "Page eight of the thirteenth arXiv version, Conjecture One dot Two, case of modulus ten with threshold sixty-one.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun proposed the inequality and described computation as the basis for the conjecture. The cited version gives no upper endpoint for that computation in the modulus ten case.",
-        "revision": "01a487fa736fb726b9255c23309e74a77f87223e",
-        "sha256": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63"
+        "revision": "b9c17f61cc3bbf8d5442b8db2f1b64b37aea4359",
+        "sha256": "3588f7a01b29f7e7f21a02823313709063e09d31168931b5f0c7dff99fc760ac"
       },
       "state": "preparing",
-      "target_digest": "5646f088d62717749f2f02e97563ff6f94e475c087fbfa016bce292cdf822cbd"
+      "target_digest": "8fca69be428ba6ef2197d197bd496ff9c3e781f3aa3af25d223c8644b4586672"
     }
   }
 }
