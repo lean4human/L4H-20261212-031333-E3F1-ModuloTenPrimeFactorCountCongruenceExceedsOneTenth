@@ -24,6 +24,30 @@
           "value": "这个猜想询问从六十一开始，在每个实数截点处，与其按重数计的素因子个数模十同余的正整数，是否都严格多于截点的十分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold sixty-one is included. The interval includes one and the cutoff when it is an integer. Fractional cutoffs use their floor for the interval and retain their fractional part in the bound.",
+        "correspondence": {
+          "conclusion": "The finite cardinality, cast to the reals, is strictly greater than the original real cutoff divided by ten.",
+          "correspondence": "A positive integer through the real cutoff lies in the natural interval from one through its floor. Integer divisibility gives the stated congruence, and the comparison uses the original real cutoff.",
+          "definitions": "Sun counts all prime factors with their multiplicities. ArithmeticFunction.cardFactors gives this count, including the empty factorization of one.",
+          "hypotheses": "The target ranges over all real cutoffs at least sixty-one and counts positive integers through the cutoff. The congruence uses the fixed modulus ten.",
+          "reviewer": "site-review-XsumSEC73y3eO4ilmD_FRtYEPuI74qdLp_AdLa3UjUc",
+          "scope": "The source lists the modulus ten assertion with its own threshold in Conjecture One dot Two. This target states that individual assertion as a proposition open to proof or disproof.",
+          "source_statement": "Page eight of the thirteenth arXiv version states a strict count lower bound for every cutoff from the listed threshold onward. The threshold listed for modulus ten is sixty-one."
+        },
+        "dependencies": "The target uses Mathlib for the prime factor count, natural floor, finite interval, cardinality and numerical coercions. Classical decidability supports filtering the finite set.",
+        "domains": "Cutoffs are real, the finite interval contains positive natural numbers, counts are natural before coercion, and divisibility is an integer relation.",
+        "evidence": {
+          "audit_sha256": "acc868a190b403bc0003c62f9be24da7660c9cc23609c9b689dc015b26d46380",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7d2289f7039f4f18e59569891a90bc648d3ed12f3c05952b727665a645804b6"
+        },
+        "nonvacuity": "Sixty-one is an allowed real cutoff. Eleven lies in its interval and qualifies because it is prime and its difference from its factor count is ten.",
+        "preparer": "site-publication-01a487fa736fb726b9255c23309e74a77f87223e",
+        "reviewer": "site-review-XsumSEC73y3eO4ilmD_FRtYEPuI74qdLp_AdLa3UjUc",
+        "source_sha256": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63",
+        "target_digest": "5646f088d62717749f2f02e97563ff6f94e475c087fbfa016bce292cdf822cbd"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "01a487fa736fb726b9255c23309e74a77f87223e",
         "sha256": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5646f088d62717749f2f02e97563ff6f94e475c087fbfa016bce292cdf822cbd"
     }
   }
