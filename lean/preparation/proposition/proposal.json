@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, let $\\Omega(k)$ be the number of prime factors of $k$ counted with multiplicity. Set $\\Omega(1)=0$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "ArithmeticFunction.cardFactors k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every real number $x\\ge 61$ satisfies\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}: k\\le x",
+      "id": "real-cutoff-and-counted-range",
+      "lean_fragment": "∀ x : ℝ, (61 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The counted integers are positive, and the divisibility is in $\\mathbb{Z}$.",
+      "id": "integer-divisibility",
+      "lean_fragment": "(fun k => (10 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 10\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{10}\\,?",
+      "id": "strict-bound",
+      "lean_fragment": "x / 10 < (qualifying.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01a487fa736fb726b9255c23309e74a77f87223e",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts qualifying positive integers using prime factors with multiplicity and expresses the strict bound for every real cutoff at or above sixty-one.",
+      "credit": "Zhi-Wei Sun proposed the modulus ten case in Conjecture One dot Two of On a pair of zeta functions. The thirteenth arXiv version identifies computation as the basis for the conjecture.",
+      "motivation": "Sun asked whether positive integers that agree with their prime factor count modulo ten occur more often than one tenth of the real cutoff, at every cutoff from sixty-one onward.",
+      "statement": "For each positive integer $k$, let $\\Omega(k)$ be the number of prime factors of $k$ counted with multiplicity. Set $\\Omega(1)=0$. Is it true that every real number $x\\ge 61$ satisfies\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 10\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{10}\\,?\n$$",
+      "title": "Sun’s conjecture on the prime factor count congruence modulo ten"
+    },
+    "zh": {
+      "contribution": "形式化命题按重数计算素因子个数，以整数整除刻画模十同余，并把每个不低于六十一的实数截点纳入严格计数下界。",
+      "credit": "孙智伟在《一对泽塔函数》猜想一点二中提出模十情形。第十三版预印本说明该猜想以作者的计算为依据。",
+      "motivation": "孙智伟询问从六十一开始的每个实数截点处，与其按重数计的素因子个数模十同余的正整数，是否都严格多于截点的十分之一。",
+      "statement": "对每个正整数 $k$，记 $\\Omega(k)$ 为 $k$ 的素因子个数，按重数计，并规定 $\\Omega(1)=0$。是否每个实数 $x\\ge 61$ 都满足\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}: k\\le x,\\ 10\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{10}\\,?\n$$",
+      "title": "孙智伟关于素因子个数与原数模十同余的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031333-E3F1-ModuloTenPrimeFactorCountCongruenceExceedsOneTenth",
+  "review_scope": {
+    "boundary_cases": "The threshold sixty-one is included. The interval includes one and the cutoff when it is an integer. Fractional cutoffs use their floor for the interval and retain their fractional part in the bound.",
+    "correspondence": {
+      "conclusion": "The finite cardinality, cast to the reals, is strictly greater than the original real cutoff divided by ten.",
+      "correspondence": "A positive integer through the real cutoff lies in the natural interval from one through its floor. Integer divisibility gives the stated congruence, and the comparison uses the original real cutoff.",
+      "definitions": "Sun counts all prime factors with their multiplicities. ArithmeticFunction.cardFactors gives this count, including the empty factorization of one.",
+      "hypotheses": "The target ranges over all real cutoffs at least sixty-one and counts positive integers through the cutoff. The congruence uses the fixed modulus ten.",
+      "reviewer": "site-review-XsumSEC73y3eO4ilmD_FRtYEPuI74qdLp_AdLa3UjUc",
+      "scope": "The source lists the modulus ten assertion with its own threshold in Conjecture One dot Two. This target states that individual assertion as a proposition open to proof or disproof.",
+      "source_statement": "Page eight of the thirteenth arXiv version states a strict count lower bound for every cutoff from the listed threshold onward. The threshold listed for modulus ten is sixty-one."
+    },
+    "dependencies": "The target uses Mathlib for the prime factor count, natural floor, finite interval, cardinality and numerical coercions. Classical decidability supports filtering the finite set.",
+    "domains": "Cutoffs are real, the finite interval contains positive natural numbers, counts are natural before coercion, and divisibility is an integer relation.",
+    "nonvacuity": "Sixty-one is an allowed real cutoff. Eleven lies in its interval and qualifies because it is prime and its difference from its factor count is ten.",
+    "preparer": "site-publication-01a487fa736fb726b9255c23309e74a77f87223e",
+    "reviewer": "site-review-XsumSEC73y3eO4ilmD_FRtYEPuI74qdLp_AdLa3UjUc",
+    "source_sha256": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63",
+    "target_digest": "5646f088d62717749f2f02e97563ff6f94e475c087fbfa016bce292cdf822cbd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight of the thirteenth arXiv version, Conjecture One dot Two, case of modulus ten with threshold sixty-one.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the inequality and described computation as the basis for the conjecture. The cited version gives no upper endpoint for that computation in the modulus ten case.",
+    "revision": "01a487fa736fb726b9255c23309e74a77f87223e",
+    "sha256": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63"
+  },
+  "source_digest": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63",
+  "sources": {
+    "README.md": {
+      "sha256": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ x : ℝ, (61 : ℝ) ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n      (fun k => (10 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n    x / 10 < (qualifying.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "5646f088d62717749f2f02e97563ff6f94e475c087fbfa016bce292cdf822cbd"
+  },
+  "target_id": "proposition"
+}

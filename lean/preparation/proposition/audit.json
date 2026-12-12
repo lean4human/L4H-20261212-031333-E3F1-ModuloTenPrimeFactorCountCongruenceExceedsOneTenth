@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One has the empty factorization and count zero. Its difference is one and has remainder one modulo ten.",
+      "clause": "prime-factor-count",
+      "conclusion": "The resulting prime factor count is the quantity subtracted from the original integer in the congruence test.",
+      "definitions": "ArithmeticFunction.cardFactors counts the prime factors with multiplicity. Thus a prime square contributes two factors.",
+      "dependencies": "The factor count uses the existing Mathlib arithmetic function, and the divisibility test takes its integer coercion.",
+      "hypotheses": "The finite interval starts at one, which implements the positive domain of the paper’s factor count.",
+      "nonvacuity": "For an allowed cutoff of sixty-one, the interval contains eleven, whose prime factor count is one.",
+      "quantifiers": "The factor count is evaluated separately for each positive integer in the finite interval of an allowed cutoff.",
+      "scope_and_credit": "Sun defines the total count with multiplicity in the abstract and uses that count in the modulus ten assertion on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sixty-one the interval includes sixty-one. At a cutoff of sixty-one and a half the interval still ends at sixty-one.",
+      "clause": "real-cutoff-and-counted-range",
+      "conclusion": "The interval supplies exactly the candidates for the divisibility filter whose qualifying elements form the cardinality.",
+      "definitions": "The interval from one through the natural floor gives precisely the positive integers up to an admissible real cutoff.",
+      "dependencies": "The positive real lower bound permits the usual correspondence between the natural floor and those naturals below the real cutoff.",
+      "hypotheses": "The threshold is the value explicitly supplied for modulus ten. The finite interval uses the same real cutoff as the implication.",
+      "nonvacuity": "Both sixty-one and sixty-one and a half satisfy the cutoff hypothesis. Each determines a finite interval of positive integers.",
+      "quantifiers": "The universal binder ranges over the reals, and its implication includes every cutoff from sixty-one onward.",
+      "scope_and_credit": "The threshold and inclusive comparison are Sun’s own specialization in Conjecture One dot Two on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One leaves remainder one and is excluded. Eleven has one prime factor, leaving a difference of ten and is included when in range.",
+      "clause": "integer-divisibility",
+      "conclusion": "The filter retains exactly the integers whose difference from their prime factor count is divisible by ten.",
+      "definitions": "The numeral ten and both operands of the difference are interpreted in the integers, giving congruence modulo ten.",
+      "dependencies": "The target relies on Mathlib integer divisibility and coercions, with classical decidability for the finite filter.",
+      "hypotheses": "The modulus is fixed at ten, and the integer being tested is drawn from the positive interval defined by the cutoff.",
+      "nonvacuity": "At the allowed cutoff sixty-one, the interval contains eleven and the integer difference for eleven is ten.",
+      "quantifiers": "The filter applies the same divisibility test to every positive integer in the interval determined by the cutoff.",
+      "scope_and_credit": "The original modulus divides the integer minus its multiplicity count. The frozen clause uses the modulus explicitly listed by Sun.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At fractional cutoffs only the finite interval uses the floor. Equality of the count and the real quotient fails the strict bound.",
+      "clause": "strict-bound",
+      "conclusion": "The Lean less-than reads with the real cutoff divided by ten on the left, which is exactly the paper’s strict excess direction.",
+      "definitions": "The cardinality of the filtered interval is coerced to a real number, and the denominator ten is used in real division.",
+      "dependencies": "Finite set cardinality followed by real coercion supplies the left quantity in the paper’s displayed greater-than comparison.",
+      "hypotheses": "The comparison uses the original cutoff and the same filtered count specified by the positive interval and congruence.",
+      "nonvacuity": "The lower threshold is itself an allowed cutoff, and every allowed cutoff yields a well-defined finite count and real quotient.",
+      "quantifiers": "The strict comparison is the conclusion for every real cutoff satisfying the inclusive lower threshold.",
+      "scope_and_credit": "The greater-than conclusion is the modulus ten clause of Sun’s Conjecture One dot Two and is frozen in its stated direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7d2289f7039f4f18e59569891a90bc648d3ed12f3c05952b727665a645804b6",
+  "repository": "lean4human/L4H-20261212-031333-E3F1-ModuloTenPrimeFactorCountCongruenceExceedsOneTenth",
+  "reviewer_operation": "site-review-XsumSEC73y3eO4ilmD_FRtYEPuI74qdLp_AdLa3UjUc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun’s thirteenth arXiv version defines the prime factor count with multiplicity in the abstract. Page eight explicitly includes modulus ten in the strict lower bound and lists sixty-one as its threshold. The frozen manuscript and Lean give the complete individual claim, including the universal real cutoff, positive integers through it, integer divisibility of the stated difference and the strict comparison with one tenth of the real cutoff. The neighboring modulus four clause, the general eventual-bias question and the remark on modulus nineteen have separate scopes.",
+  "source_digest": "e0b0bd5c1a9a715c62f0ca9ff47237dbc8861091c83722930d6bf5fd610cff63",
+  "target_id": "proposition"
+}
